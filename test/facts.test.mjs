@@ -1,6 +1,7 @@
 // Read-only: every protocol figure the docs state is read from the contracts. If a value differs on chain, or a page
-// stopped saying it, this fails. Plain JSON-RPC, no dependencies. MOPSY is not on X Layer mainnet yet: MOPSY_DEPLOYMENT names
-// a JSON file with factory, hook, bondingCurve, socialFeeVault and mopsyToken, and XLAYER_RPC_URL its node (a local fork).
+// stopped saying it, this fails. Plain JSON-RPC, no dependencies. Reads the contracts on the addresses
+// page; MOPSY_DEPLOYMENT names a JSON file with factory, hook, bondingCurve, socialFeeVault and mopsyToken instead, and
+// XLAYER_RPC_URL its node (a local fork).
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -30,9 +31,18 @@ const addressOf = (name) => {
 };
 
 const path = process.env.MOPSY_DEPLOYMENT;
-const d = path ? JSON.parse(readFileSync(path, "utf8")) : {};
-const skip = !path && "MOPSY_DEPLOYMENT not set: MOPSY is not deployed on X Layer yet";
-const { factory, hook, bondingCurve: curve, socialFeeVault: social, mopsyToken: token } = d;
+const d = path
+  ? JSON.parse(readFileSync(path, "utf8"))
+  : { factory: addressOf("FairLaunchFactory"), hook: addressOf("FairLaunchHook"), bondingCurve: addressOf("BondingCurve"), socialFeeVault: addressOf("SocialFeeVault") };
+const { factory, hook, bondingCurve: curve, socialFeeVault: social } = d;
+// REWARD_DURATION lives in each launch token: read it from the first launch, once there is one.
+const token = d.mopsyToken ?? (await firstToken());
+
+async function firstToken() {
+  if ((await call(factory, "0x27cca59f")) === 0n) return undefined; // launchCount()
+  const launch = await rpc("eth_call", [{ to: factory, data: "0x5930d3ce" + "0".repeat(64) }, "latest"]); // getLaunch(0): token first
+  return `0x${launch.slice(26, 66)}`;
+}
 
 // [contract, selector, signature, value on chain, a phrase the docs must contain]
 const facts = [
@@ -61,16 +71,21 @@ const facts = [
 test("chain id 196", async () => assert.equal(BigInt(await rpc("eth_chainId", [])), 196n));
 
 for (const [to, selector, sig, want, phrase] of facts)
-  test(`${sig} = ${want}, as the docs say ("${phrase}")`, { skip }, async () => {
+  test(`${sig} = ${want}, as the docs say ("${phrase}")`, { skip: !to && "no launch yet" }, async () => {
     assert.equal(await call(to, selector), want);
     assert.ok(all.includes(phrase), `the docs no longer say "${phrase}"`);
   });
 
-test("WOKB is an accepted quote asset", { skip }, async () => {
+test("WOKB is an accepted quote asset", async () => {
   assert.equal(await call(factory, "0x27721842", addressOf("WOKB").slice(2).toLowerCase().padStart(64, "0")), 1n);
 });
 
-test("Uniswap and WOKB addresses have code", async () => {
-  for (const name of ["WOKB", "PoolManager", "PositionManager", "StateView", "V4Quoter", "Universal Router 2.1.2", "Permit2"])
+test("the factory is wired to the contracts on the addresses page", { skip: Boolean(path) && "another deployment" }, async () => {
+  for (const [selector, name] of [["0x7f5a7c7b", "FairLaunchHook"], ["0x98457559", "BondingCurve"], ["0xd7b96d4e", "ProtocolLPLocker"], ["0xfbfa77cf", "VestingVault"], ["0x31d10eec", "SocialFeeVault"], ["0x8da5cb5b", "Owner Safe"]])
+    assert.equal(await call(factory, selector), BigInt(addressOf(name)), name);
+});
+
+test("every address on the page has code", async () => {
+  for (const name of ["FairLaunchFactory", "ProtocolFeeVault", "TokenLocker", "TokenLock implementation", "Treasury Safe", "LP fee Safe", "WOKB", "PoolManager", "PositionManager", "StateView", "V4Quoter", "Universal Router 2.1.2", "Permit2"])
     assert.notEqual(await rpc("eth_getCode", [addressOf(name.replace(/[.]/g, "\\.")), "latest"]), "0x", name);
 });

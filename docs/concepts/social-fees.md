@@ -15,6 +15,9 @@ owner doesn't need to do anything before the launch, or even know about it. The 
 
 ## Claiming
 
+> **Claims aren't open yet.** The attester that signs claims is being replaced, and the contract delays that change by 48
+> hours. Fees accrue in the vault in the meantime, and nothing expires.
+
 1. The account owner opens https://mopsy.family/claim and signs in with GitHub. The sign-in asks for no permissions;
    it only proves who they are.
 2. They connect a wallet and sign a message naming the account and the wallet.

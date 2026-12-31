@@ -1,7 +1,7 @@
 # Contract architecture
 
-MOPSY V2 is seven contracts on X Layer, plus one token contract per launch. None is upgradeable.
-They are not deployed on X Layer mainnet yet; [addresses](addresses.md) will list them.
+MOPSY V2 is seven contracts live on X Layer, the standalone TokenLocker, and one token contract per launch. None is
+upgradeable. Their [addresses](addresses.md) are checked against the chain every day.
 
 ```mermaid
 flowchart LR
@@ -17,6 +17,9 @@ flowchart LR
     H -->|holder share| T
     H -->|GitHub share| S[SocialFeeVault]
     H -->|0.4%| PF[ProtocolFeeVault]
+    PF --> TS([Treasury Safe])
+    L -->|1% pool fee| LS([LP fee Safe])
+    A([Any holder]) -->|lock or vest any ERC-20| TL[TokenLocker]
 ```
 
 ## The contracts

@@ -1,7 +1,5 @@
 # Launch a token
 
-> **Not live yet.** MOPSY is not deployed on X Layer mainnet. This page describes how it works once it is.
-
 You launch on https://mopsy.family/create with any X Layer wallet. A launch is one transaction, and it costs only
 network gas, plus your creator buy if you make one. Everything you choose is fixed once it lands.
 

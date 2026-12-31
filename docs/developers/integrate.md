@@ -4,10 +4,10 @@ Everything about a MOPSY launch is on chain and readable without an API key. Pic
 
 | You want to | Use |
 |---|---|
-| Read launches, quote, build launch and trade transactions in TypeScript | [mopsy-sdk](https://github.com/mopsyfamily/mopsy-xlayer-sdk) |
-| Keep a queryable history of launches, trades, graduations and locks | [mopsy-indexer](https://github.com/mopsyfamily/mopsy-xlayer-indexer) |
-| ABIs, addresses and event topics for any language | [mopsy-integrations](https://github.com/mopsyfamily/mopsy-xlayer-integrations) |
-| Integration guides for trackers, aggregators, bots and wallets | [mopsy-integrations/guides](https://github.com/mopsyfamily/mopsy-xlayer-integrations/tree/main/guides) |
+| Read launches, quote, build launch and trade transactions in TypeScript | [mopsy-xlayer-sdk](https://github.com/mopsyfamily/mopsy-xlayer-sdk) |
+| Keep a queryable history of launches, trades, graduations and locks | [mopsy-xlayer-indexer](https://github.com/mopsyfamily/mopsy-xlayer-indexer) |
+| ABIs, addresses and event topics for any language | [mopsy-xlayer-integrations](https://github.com/mopsyfamily/mopsy-xlayer-integrations) |
+| Integration guides for trackers, aggregators, bots and wallets | [mopsy-xlayer-integrations/guides](https://github.com/mopsyfamily/mopsy-xlayer-integrations/tree/main/guides) |
 
 ## Five calls to know
 
@@ -33,8 +33,8 @@ for (const launch of await listLaunches(client)) {
 }
 ```
 
-Install the SDK with `npm install viem github:mopsyfamily/mopsy-xlayer-sdk`. MOPSY is not deployed on X Layer mainnet yet: until it
-is, call the SDK's `configure()` with the addresses of your own fork first.
+Install the SDK with `npm install viem github:mopsyfamily/mopsy-xlayer-sdk`. It ships
+the mainnet addresses; for a fork of your own, call `configure()` with its addresses first.
 
 ## See also
 

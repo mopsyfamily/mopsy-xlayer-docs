@@ -66,7 +66,7 @@ affect the curve, which prices only from its own accounting. Only the factory ca
 The token's description, website, X, Telegram, extra links and image are written into the launch transaction itself:
 compact JSON appended to the calldata, after the arguments. They are fixed at launch. Apps read them from the
 transaction and must validate them, since a creator can write anything. The format is in
-[mopsy-integrations](https://github.com/mopsyfamily/mopsy-xlayer-integrations/blob/main/guides/gmgn.md#token-metadata).
+[mopsy-xlayer-integrations](https://github.com/mopsyfamily/mopsy-xlayer-integrations/blob/main/guides/gmgn.md#token-metadata).
 
 ## See also
 

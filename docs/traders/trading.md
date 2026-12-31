@@ -1,7 +1,5 @@
 # Trading MOPSY tokens
 
-> **Not live yet.** MOPSY is not deployed on X Layer mainnet. This page describes how it works once it is.
-
 Every MOPSY token trades in one place at a time:
 
 - **On its bonding curve**, if it is a bonding launch that hasn't graduated yet.

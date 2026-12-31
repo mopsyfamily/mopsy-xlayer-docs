@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://mopsy.family"><img src="assets/banner.png" width="100%" alt="MOPSY Docs: how the MOPSY launchpad on X Layer works"></a>
+  <a href="https://mopsy.family"><img src="assets/banner.png" width="100%" alt="MOPSY Docs: how a MOPSY launch works on X Layer, curve drawn to scale"></a>
 </p>
 
 <p align="center">
@@ -16,11 +16,13 @@
 
 <p align="center">
   <a href="https://github.com/mopsyfamily/mopsy-xlayer-docs/actions/workflows/ci.yml"><img alt="Facts checked on chain" src="https://img.shields.io/github/actions/workflow/status/mopsyfamily/mopsy-xlayer-docs/ci.yml?branch=main&style=flat-square&label=facts%20checked%20on%20chain&labelColor=111113&color=3b3f46"></a>
-  <img alt="X Layer chain 196" src="https://img.shields.io/badge/X%20Layer-chain%20196-3b3f46?style=flat-square&labelColor=111113">
+  <a href="https://www.oklink.com/xlayer/address/0xCb578a03efE1375479D75373a4fd9637dBaBb50B"><img alt="X Layer: mainnet 196" src="https://img.shields.io/badge/X%20Layer-mainnet%20196-3b3f46?style=flat-square&labelColor=111113"></a>
 </p>
 
 How MOPSY works: the token launchpad on X Layer at [mopsy.family](https://mopsy.family). This covers launching,
 trading, fees, liquidity, locks, holder rewards and the contracts behind them.
+
+MOPSY V2 is live on X Layer mainnet (chain 196) since 2026-12-31. There is no official MOPSY token on X Layer yet. Its address will be published in these repositories and on mopsy.family first; treat any other token using the name as unofficial.
 
 ## Start here
 
@@ -46,17 +48,18 @@ trading, fees, liquidity, locks, holder rewards and the contracts behind them.
 
 | | |
 |---|---|
-| [Contract architecture](docs/developers/architecture.md) | The seven contracts, roles and their limits, what is immutable |
+| [Contract architecture](docs/developers/architecture.md) | The contracts, roles and their limits, what is immutable |
 | [Addresses](docs/developers/addresses.md) | Every contract, role, and Uniswap v4 address on X Layer |
 | [Build on MOPSY](docs/developers/integrate.md) | The SDK, the indexer, the integration guides, and the five calls to know |
 
 ## Kept true by CI
 
-MOPSY is not deployed on X Layer mainnet yet. `npm run test:facts` reads every protocol figure these pages state from the
-contracts of the deployment in `MOPSY_DEPLOYMENT` (a fork until then, mainnet after). That covers the
+`npm run test:facts` reads every protocol figure these pages state from the live contracts on X Layer mainnet, every day and on
+every push. That covers the
 creator-buy cap, lock limits, the bonding supply, reference bounds and expiry, pool parameters, the protocol fee,
 graduation gas, the reward stream and the social vault's limits. It also checks that each page still states them.
-CI checks that the Uniswap v4 and WOKB addresses have code and that every link and heading anchor resolves. The checks use Node and plain JSON-RPC, with no dependencies.
+CI also checks that every address on the addresses page has code, that the factory is wired to them, and that every link and
+heading anchor resolves. The checks use Node and plain JSON-RPC, with no dependencies.
 
 ```sh
 npm test            # links, anchors, addresses, the curve's figures
@@ -68,10 +71,10 @@ npm run test:facts  # every stated figure, read from the contracts
 | Repository | |
 |---|---|
 | [mopsy-xlayer](https://github.com/mopsyfamily/mopsy-xlayer) | Contracts, the mopsy.family app, keeper |
-| [mopsy-sdk](https://github.com/mopsyfamily/mopsy-xlayer-sdk) | TypeScript SDK |
-| [mopsy-indexer](https://github.com/mopsyfamily/mopsy-xlayer-indexer) | Event indexer with SQLite and a small HTTP API |
-| [mopsy-integrations](https://github.com/mopsyfamily/mopsy-xlayer-integrations) | ABIs, addresses, events and guides for integrators |
-| **mopsy-docs** | This documentation |
+| [mopsy-xlayer-sdk](https://github.com/mopsyfamily/mopsy-xlayer-sdk) | TypeScript SDK |
+| [mopsy-xlayer-indexer](https://github.com/mopsyfamily/mopsy-xlayer-indexer) | Event indexer with SQLite and a small HTTP API |
+| [mopsy-xlayer-integrations](https://github.com/mopsyfamily/mopsy-xlayer-integrations) | ABIs, addresses, events and guides for integrators |
+| **mopsy-xlayer-docs** | This documentation |
 
 ## License
 
